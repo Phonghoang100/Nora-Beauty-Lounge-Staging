@@ -47,3 +47,5 @@ body.nav-open .hol-bar { display: none; }
 .hol-halo__pool { stroke: var(--champagne-light); stroke-width: 1.2; opacity: .45; }
 @keyframes hol-pour { to { stroke-dashoffset: -34; } }
 @media (prefers-reduced-motion: reduce) { .hol-halo__water line { animation: none; } }
+.hol-card .hol-card__halo { align-self: flex-start; margin-top: auto; padding: .25rem .75rem; border-radius: var(--radius-pill); background: var(--pine); color: var(--ivory); font-size: .8rem; font-weight: 400; }
+.hol-card .hol-card__halo + .hol-card__price { margin-top: 0 !important; }
