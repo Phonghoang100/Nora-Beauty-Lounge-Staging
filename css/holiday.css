@@ -34,3 +34,5 @@ body.nav-open .hol-bar { display: none; }
   .hol-card::after { display: none; }
   .hol-bar { transition: none; }
 }
+.hol-offer { border-style: solid; }
+.hol-card__price s { font-size: .7em; font-weight: 500; color: var(--stone); margin-right: .4rem; }
