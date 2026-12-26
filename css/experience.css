@@ -201,17 +201,6 @@ body.nav-open .book-bar { display: none; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes viewer-in { from { opacity: 0; transform: scale(0.97); } }
 
-/* ---------- Lash line: drawn lash by lash above the closing invitation ---------- */
-.lash-line { display: block; width: 11rem; height: auto; margin: 0 auto var(--s-6); overflow: visible; }
-.lash-line path {
-  fill: none;
-  stroke: var(--champagne);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
 /* Without JavaScript nothing may stay hidden */
 @media (scripting: none) { .reveal { opacity: 1; transform: none; } }
 
@@ -254,9 +243,6 @@ body.nav-open .book-bar { display: none; }
 
   .gallery-grid.reveal { opacity: 1; transform: none; }
   .gallery-grid.reveal figure { transition: opacity 600ms var(--ease-calm), transform 600ms var(--ease-calm); transition-delay: calc(var(--i, 0) * 60ms); }
-
-  .lash-line path { transition: stroke-dashoffset 700ms var(--ease-calm); transition-delay: calc(var(--d, 0) * 45ms); }
-  .lash-line:not(.is-drawn) path { stroke-dashoffset: 1; }
 }
 
 /* Starting states: only when a script is there to finish them */
@@ -270,7 +256,7 @@ body.nav-open .book-bar { display: none; }
 
 /* ============================================================
    Ambient motion: always moving, on every page.
-   Text stays still; light, photos and lashes move around it.
+   Text stays still; light, photos and gold dots move around it.
    The pause button sets .motion-off, which freezes all of it.
    ============================================================ */
 :root { --amb: running; }
@@ -303,11 +289,7 @@ body.nav-open .motion-toggle { display: none; }
 }
 .ribbon span::after { content: ""; width: 2.2rem; height: 1px; margin-inline: 1.6rem; background: var(--gradient-gold); }
 
-/* Large lash line in page headers */
 .page-hero { position: relative; overflow: hidden; isolation: isolate; }
-.lash-line--hero { position: absolute; z-index: -1; right: 6vw; top: 50%; width: 25rem; margin: -5rem 0 0; opacity: 0.6; }
-.lash-line--hero path { stroke-width: 1.1; }
-@media (max-width: 63.99em) { .lash-line--hero { width: 10rem; right: 1.25rem; top: auto; bottom: 0.6rem; margin: 0; opacity: 0.45; } }
 
 .section--dark { position: relative; overflow: hidden; isolation: isolate; }
 .section--dark::before, .page-hero::before {
@@ -356,10 +338,6 @@ body.nav-open .motion-toggle { display: none; }
 
   .ribbon__track { animation: ribbon 38s linear infinite; animation-play-state: var(--amb); }
   @keyframes ribbon { to { transform: translateX(-50%); } }
-
-  /* A flutter travels along the lashes */
-  .lash-line .lash { animation: flutter 2.8s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.22s); animation-play-state: var(--amb); }
-  @keyframes flutter { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -367,4 +345,4 @@ body.nav-open .motion-toggle { display: none; }
   .btn--gold::before { display: none; }
   .faq-item::details-content { transition: none; }
 }
-@media print { .book-bar, .jump, .lash-line, .drift, .motion-toggle, .ribbon { display: none; } .reveal { opacity: 1; transform: none; } }
+@media print { .book-bar, .jump, .drift, .motion-toggle, .ribbon { display: none; } .reveal { opacity: 1; transform: none; } }

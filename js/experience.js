@@ -1,5 +1,5 @@
 /* Nora Beauty Lounge: experience layer (no dependencies)
-   Reading progress, mobile booking bar, section jump bar, gallery viewer, lash line.
+   Reading progress, mobile booking bar, section jump bar, gallery viewer, ambient motion.
    Everything here is an enhancement: pages stay complete without it. */
 (function () {
   "use strict";
@@ -20,7 +20,7 @@
   var hero = document.querySelector(".hero, .page-hero");
   if (hero && footer && !document.querySelector(".hol-bar")) {
     bar = make("div", "book-bar",
-      '<a class="btn btn--call" href="tel:+16787901706" data-cta="mobile_bar_phone" aria-label="Call Nora Beauty Lounge">Call</a>' +
+      '<a class="btn btn--call" href="tel:+19438889909" data-cta="mobile_bar_phone" aria-label="Call Nora Beauty Lounge">Call</a>' +
       '<a class="btn btn--gold" href="https://www.vagaro.com/norabeautylounge" data-cta="mobile_bar_book">Book Now</a>');
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "Quick booking");
@@ -82,32 +82,6 @@
     new ResizeObserver(function () { root.style.setProperty("--head-h", header.offsetHeight + "px"); }).observe(header);
   }
 
-  /* Lash lines: one in the page header, one above the closing invitation */
-  function lashLine(cls) {
-    var n = 15, d = '<path pathLength="1" d="M10 14 Q110 74 210 14"/>';
-    for (var i = 0; i < n; i++) {
-      var t = 0.06 + 0.88 * i / (n - 1), u = t * 2 - 1;
-      var x = 10 + 200 * t, y = 14 + 120 * t * (1 - t);
-      var len = 20 + 16 * (1 - u * u) + 5 * Math.max(0, u);
-      var ex = x + u * len * 0.95, ey = y + len * (1 - 0.35 * Math.abs(u));
-      d += '<path class="lash" pathLength="1" style="--i:' + i + ";--d:" + (4 + Math.abs(i - (n - 1) / 2)) +
-        ";transform-origin:" + x.toFixed(1) + "px " + y.toFixed(1) + 'px" d="M' + x.toFixed(1) + " " + y.toFixed(1) +
-        " Q" + (x + u * len * 0.25).toFixed(1) + " " + (y + len * 0.7).toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1) + '"/>';
-    }
-    return '<svg class="lash-line ' + cls + '" viewBox="0 0 220 88" aria-hidden="true" focusable="false">' + d + "</svg>";
-  }
-  var pageHero = document.querySelector(".page-hero");
-  if (pageHero) pageHero.insertAdjacentHTML("beforeend", lashLine("lash-line--hero"));
-  var close = document.querySelector("main .section--dark:last-of-type .center");
-  if (close) close.insertAdjacentHTML("afterbegin", lashLine(""));
-  document.querySelectorAll(".lash-line").forEach(function (lash) {
-    if (!hasIO) { lash.classList.add("is-drawn"); return; }
-    var lo = new IntersectionObserver(function (en) {
-      if (en[0].isIntersecting) { lo.disconnect(); lash.classList.add("is-drawn"); }
-    }, { threshold: 0.4 });
-    lo.observe(lash);
-  });
-
   /* Always-moving layer */
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -133,15 +107,13 @@
     document.body.appendChild(canvas);
     document.body.appendChild(toggle);
 
-    /* Loose gold lashes and glints rising up the page; scrolling stirs them */
+    /* Gold dots rising up the page; scrolling stirs them */
     var ctx = canvas.getContext("2d"), W = 0, H = 0, bits = [], raf = 0, last = 0, lastY = window.scrollY, wind = 0;
     var seed = function (anywhere) {
-      var lash = Math.random() < 0.6;
       return {
-        lash: lash, x: Math.random() * W, y: anywhere ? Math.random() * H : H + 40,
-        size: lash ? 16 + Math.random() * 22 : 1.2 + Math.random() * 1.8,
-        fall: 12 + Math.random() * 22, sway: 10 + Math.random() * 22, phase: Math.random() * 6.28,
-        rot: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.8, alpha: 0.4 + Math.random() * 0.35
+        x: Math.random() * W, y: anywhere ? Math.random() * H : H + 40,
+        size: 1.2 + Math.random() * 2, fall: 12 + Math.random() * 22,
+        sway: 10 + Math.random() * 22, phase: Math.random() * 6.28
       };
     };
     var fit = function () {
@@ -157,23 +129,14 @@
     };
     var draw = function (dt) {
       ctx.clearRect(0, 0, W, H);
-      ctx.lineCap = "round";
       bits.forEach(function (b, i) {
-        b.phase += dt * 0.9; b.rot += b.spin * dt;
+        b.phase += dt * 0.9;
         b.y -= (b.fall + wind) * dt;
         var x = b.x + Math.sin(b.phase) * b.sway;
         if (b.y < -40) b = bits[i] = seed(false);
         else if (b.y > H + 60) b.y = -30;
-        if (b.lash) {
-          ctx.save();
-          ctx.translate(x, b.y); ctx.rotate(b.rot);
-          ctx.globalAlpha = b.alpha; ctx.strokeStyle = "#C9A22E"; ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.moveTo(-b.size / 2, 0); ctx.quadraticCurveTo(0, -b.size * 0.45, b.size / 2, -b.size * 0.1); ctx.stroke();
-          ctx.restore();
-        } else {
-          ctx.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(b.phase * 1.7)); ctx.fillStyle = "#D4AF37";
-          ctx.beginPath(); ctx.arc(x, b.y, b.size, 0, 6.283); ctx.fill();
-        }
+        ctx.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(b.phase * 1.7)); ctx.fillStyle = "#D4AF37";
+        ctx.beginPath(); ctx.arc(x, b.y, b.size, 0, 6.283); ctx.fill();
       });
       ctx.globalAlpha = 1;
     };
