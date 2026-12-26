@@ -257,13 +257,13 @@ body.nav-open .book-bar { display: none; }
 /* ============================================================
    Ambient motion: always moving, on every page.
    Text stays still; light, photos and gold dots move around it.
-   The pause button sets .motion-off, which freezes all of it.
+   The button sets .motion-off: decoration fades away, photos and reviews hold still.
    ============================================================ */
 :root { --amb: running; }
 .motion-off { --amb: paused; }
 .motion-off .rv__track, .motion-off .rv::before { animation-play-state: paused; }
 
-.drift { position: fixed; inset: 0; z-index: 40; width: 100%; height: 100%; pointer-events: none; }
+.drift { position: fixed; inset: 0; z-index: 40; width: 100%; height: 100%; pointer-events: none; transition: opacity 400ms ease; }
 
 .motion-toggle {
   position: fixed; left: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 80;
@@ -339,6 +339,14 @@ body.nav-open .motion-toggle { display: none; }
   .ribbon__track { animation: ribbon 38s linear infinite; animation-play-state: var(--amb); }
   @keyframes ribbon { to { transform: translateX(-50%); } }
 }
+
+/* Motion off: a clean page */
+.hero__media::after, .rv::before, .section--dark::before, .page-hero::before, .card::before, .quote-card::before { transition: opacity 400ms ease; }
+.motion-off .drift, .motion-off .hero__media::after, .motion-off .rv::before,
+.motion-off .section--dark::before, .motion-off .page-hero::before,
+.motion-off .card::before, .motion-off .quote-card::before { opacity: 0; }
+.motion-off .ribbon { display: none; }
+.motion-off .eyebrow::after, .motion-off .btn::before { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .motion-toggle, .drift { display: none; }

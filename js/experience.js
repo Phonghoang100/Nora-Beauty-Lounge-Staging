@@ -149,7 +149,7 @@
     };
     var apply = function () {
       root.classList.toggle("motion-off", off);
-      toggle.setAttribute("aria-label", off ? "Play background motion" : "Pause background motion");
+      toggle.setAttribute("aria-label", off ? "Show animations" : "Hide animations");
       cancelAnimationFrame(raf);
       if (!off) { last = performance.now(); raf = requestAnimationFrame(tick); }
     };
