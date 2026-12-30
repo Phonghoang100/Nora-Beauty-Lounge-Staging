@@ -21,10 +21,19 @@
       return !!c && c.analytics === true && Date.now() - c.at < 365 * 864e5;
     } catch (err) { return false; }
   }
+  /* Lets other page scripts send an event that respects the cookie choice (held until analytics is accepted) */
+  var queue = [];
+  window.noraTrack = function (name, params) {
+    if (on) window.gtag("event", name, params || {});
+    else queue.push([name, params || {}]);
+  };
+  function flush() {
+    while (queue.length) { var q = queue.shift(); window.gtag("event", q[0], q[1]); }
+  }
   function start() {
     on = true;
     window["ga-disable-" + GA_MEASUREMENT_ID] = false;
-    if (loaded || !live) return;
+    if (loaded || !live) { flush(); return; }
     loaded = true;
     var s = document.createElement("script");
     s.async = true;
@@ -32,9 +41,11 @@
     document.head.appendChild(s);
     window.gtag("js", new Date());
     window.gtag("config", GA_MEASUREMENT_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    flush();
   }
   function stop() {
     on = false;
+    queue.length = 0;
     window["ga-disable-" + GA_MEASUREMENT_ID] = true;
     document.cookie.split(";").forEach(function (c) {
       var name = c.split("=")[0].trim();
